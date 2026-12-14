@@ -98,8 +98,6 @@ a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,s
 .signal{position:absolute;left:var(--cx);top:var(--cy);width:var(--art);height:var(--art);translate:-50% -50%;will-change:transform}
 .signal canvas{opacity:0}
 .signal .poster{opacity:1}
-.signal.boot .poster{animation:arrival 1.9s ease-out both}
-@keyframes arrival{from{transform:scale(.978) translateY(1.3%)}to{transform:scale(1)}}
 .signal.live #emblem{opacity:1}
 .signal.live .poster{opacity:0;visibility:hidden}
 .orbits i{position:absolute;left:var(--cx);top:var(--cy);opacity:0;width:4px;height:4px;border-radius:50%;background:white;box-shadow:0 0 5px #fff,0 0 10px 2px #6ecaff;translate:-50% -50%}
@@ -564,6 +562,114 @@ html.still{scroll-behavior:auto}
 .docked .plate .contents a.on-light:is([aria-current],:hover){color:var(--blue)}
 .docked .plate .contents a:not(.on-light){color:var(--cream)}
 .docked .plate .contents a:not(.on-light)[aria-current] small{color:#a8cfff}
+
+/* Chapters share an optical axis. Canvas layers never receive a click. */
+.kinetic,.blades,.radiance,.calibration{pointer-events:none;user-select:none}
+.kinetic{position:absolute;isolation:isolate}
+.kinetic canvas{position:absolute;left:50%;top:50%;width:100%;height:auto;max-width:none;translate:-50% -50%}
+.kinetic canvas.stream{width:142%}
+.kinetic canvas.object{z-index:1}
+[data-model="stack"],[data-model="folio"]{right:3%;top:0;bottom:0;width:min(46vw,84svh)}
+[data-model="stack"] canvas.object,[data-model="folio"] canvas.object{width:142%}
+[data-model="stack"] canvas.stream,[data-model="folio"] canvas.stream{width:173%}
+[data-model="plane"]{inset:0}
+[data-model="plane"] canvas.object{width:150%;filter:drop-shadow(0 26px 28px #05183b6b)}
+[data-model="plane"] canvas.stream{width:156%}
+.rendered:is(.world-art,.flight,.sheets)>img{visibility:hidden}
+.world-text{pointer-events:none}
+.world-text a{pointer-events:auto}
+.flight svg{transform-origin:50% 50%}
+.flight .track{filter:drop-shadow(1px 0 2px #c5f8ff)}
+.route-intro>div:first-child{position:relative;z-index:1}
+.process-steps li,.group,.question,.journal-row,.studio-contact-links li{position:relative}
+.process-steps li:before,.group:before,.question:before,.journal-row:before,.studio-contact-links li:before{content:'';position:absolute;pointer-events:none;top:-1px;left:0;right:0;height:1px;transform:scaleX(0);transform-origin:left center;background:var(--blue)}
+.process-steps li:before,.studio-contact-links li:before{background:currentColor}
+.studio-contact-links li:before{top:auto;bottom:-1px}
+.enhanced:not(.still) :is(.process-steps li,.group,.question,.journal-row,.studio-contact-links li).present:before{animation:lit-rule .92s var(--ease) calc(var(--i,0)*90ms) both}
+@keyframes lit-rule{0%{transform:scaleX(0);opacity:1}72%{transform:scaleX(1);opacity:.83}100%{transform:scaleX(1);opacity:0}}
+.offers article{position:relative;isolation:isolate}
+.offers article:before{content:'';position:absolute;inset:-12px -17px;border-radius:4px;box-shadow:0 12px 40px #19397c12;background:#fff;pointer-events:none;z-index:-1;opacity:0;transform-origin:20% 20%;transform:scale(.94);transition:opacity .32s,transform .52s var(--ease)}
+@media(hover:hover){
+ .offers article:is(:hover,:focus-within):before{opacity:1;transform:none}
+ .offers article:is(:hover,:focus-within) h3 svg{transform:translate(3px,-3px)}
+ .offers h3 a{transition:color .3s}
+ .process-steps li:hover>span{transform:translateY(-5px)}
+}
+.process-steps li>span{transition:transform .41s var(--ease)}
+.enhanced:not(.still) .offers article.present{animation:panel-in .68s var(--ease) var(--delay,0ms) backwards}
+@keyframes panel-in{from{opacity:0;transform:perspective(920px) translate3d(0,20px,0) rotateX(-22deg)}}
+.enhanced:not(.still) details.question[open]>p{animation:answer-in .52s var(--ease)}
+@keyframes answer-in{from{opacity:.15;transform:translateY(-8px);clip-path:inset(0 0 85%)}to{opacity:1;transform:translateY(0);clip-path:inset(0)}}
+.blades{position:absolute;display:flex;inset:-50% -24%;transform:rotate(-28deg);mix-blend-mode:screen;opacity:.73}
+.blades i{display:block;width:6.25%;background:linear-gradient(90deg,transparent 11%,#97c3ff15 85%,#d1f1ff77 98%,#cee4ff00)}
+.blades i:nth-child(3n){background:linear-gradient(90deg,#335fff66,transparent 65%,#f2ffff77)}
+.work{position:relative}
+.gallery .shot{box-shadow:0 24px 62px -27px #0f24463b}
+.shot:after{content:'';position:absolute;inset:0;background:linear-gradient(109deg,transparent 25%,#ffffff1a 43%,#ffffff80 48%,#ffffff27 54%,transparent 65%);pointer-events:none;mix-blend-mode:screen;transform:translateX(var(--gloss,110%))}
+.shot:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.projects{overflow:clip}
+.shot:hover img{transform:scale(1.055)}
+.caption p{max-width:60ch}
+.calibration{position:relative;height:22px;margin:-12px 0 25px;overflow:hidden;--sweep:1;--tone:#2454e8}
+.calibration:before,.calibration:after{content:'';position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(var(--sweep));background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 35px);opacity:.33}
+.calibration:after{top:26%;bottom:26%;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 7px);opacity:.22}
+.calibration i{display:block;position:absolute;left:var(--position,8%);height:100%;width:2px;box-shadow:0 0 9px var(--tone);background:var(--tone);transition:left .74s var(--ease);scale:1 var(--sweep)}
+.calibration i:after{content:'';position:absolute;top:0;left:-4px;width:10px;height:7px;clip-path:polygon(0 0,100% 0,50% 100%);background:var(--tone)}
+.calibration.hit i:before{content:'';position:absolute;width:136px;inset:0 auto 0 -68px;background:linear-gradient(90deg,transparent,var(--tone),transparent);animation:ping .72s var(--ease) both}
+@keyframes ping{0%{opacity:.43;scale:.23 1}100%{opacity:0;scale:1 1}}
+.estimate output span{display:inline-block;transform-origin:50% 94%;animation:odometer .6s var(--ease) calc(var(--num,0)*39ms) backwards}
+@keyframes odometer{0%{transform:perspective(240px) rotateX(-86deg) translateY(.2em);opacity:0}64%{transform:perspective(240px) rotateX(7deg) translateY(-.04em);opacity:1}100%{transform:perspective(240px) rotateX(0)}}
+.faq-head{position:relative}
+[data-model="gimbal"]{position:relative;width:min(16vw,284px);aspect-ratio:1;margin:40px 0 0 2%}
+[data-model="gimbal"] canvas.object{filter:drop-shadow(.6vw 1.4vw 1.1vw #042e9430)}
+[data-model="gimbal"] canvas.stream{display:none}
+.questions .row{align-items:start}
+.contact{overflow:hidden;isolation:isolate}
+.radiance{position:absolute;z-index:-1;right:-20%;top:-31%;width:98%;height:100%;opacity:.54;mask-image:radial-gradient(ellipse at 42% 52%,black,transparent 72%);background:repeating-radial-gradient(ellipse at 50% 75%,transparent 0 16px,#7bafff54 16.5px,transparent 17px 25px),radial-gradient(ellipse at 43% 38%,#3465ff85,transparent 65%)}
+footer{overflow:hidden;isolation:isolate}
+footer .signature{position:relative;display:grid;grid-template-columns:1fr 1.45fr;grid-template-rows:1fr 1fr;gap:15px;min-height:clamp(335px,34vw,650px);padding:56px 0}
+.signature .logo,.signature .back{align-self:end;width:max-content}
+.signature .back{align-self:start}
+.signature .logo{font-size:clamp(88px,9vw,175px)}
+[data-model="mark"]{position:relative;grid-row:1/3;grid-column:2;width:100%;height:100%}
+[data-model="mark"] svg{position:absolute;inset:50% auto auto 50%;width:46%;height:auto;translate:-50% -50%;rotate:24deg;opacity:.12}
+.signature.rendered [data-model="mark"] svg{visibility:hidden}
+[data-model="mark"] canvas.object{width:100%}
+[data-model="mark"] canvas.stream{width:140%}
+[data-model="mark"]:before{content:'';position:absolute;inset:-30%;background:radial-gradient(ellipse at center,#1646de82,transparent 62%);z-index:-1}
+.legal{position:relative}
+.enhanced:not(.still) .legal>div.present{animation:appear .72s var(--ease) both}
+.legal>div:nth-child(2){animation-delay:.06s}
+.legal>div:nth-child(3){animation-delay:.12s}
+.legal>div:nth-child(4){animation-delay:.18s}
+@media(min-width:761px) and (min-aspect-ratio:4/5){
+ .faq-head{position:sticky;top:calc(var(--bar) + 32px)}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ [data-model="stack"],[data-model="folio"]{width:min(97vw,49svh);left:50%;translate:-50% 0;right:auto}
+ [data-model="folio"]{width:min(93vw,36svh)}
+ .route-intro{overflow:visible}
+ [data-model="gimbal"]{position:absolute;top:50%;translate:0 -50%;margin:0;width:clamp(75px,23vw,138px);right:0}
+ .questions .title{font-size:clamp(44px,11vw,78px)}
+ .world{min-height:96svh;padding-block:72px clamp(44svh,89vw,50svh)}
+ .world-art{height:clamp(44svh,89vw,50svh)}
+ .calibration{margin:-7px 0 23px;height:18px}
+ footer .signature{min-height:clamp(220px,53vw,360px);padding:42px 0;grid-template-columns:.94fr 1.06fr;gap:0}
+ .signature .logo{font-size:clamp(47px,12.5vw,81px)}
+ [data-model="mark"] canvas.object{width:128%}
+ [data-model="mark"] canvas.stream{width:166%}
+ .talk .display{font-size:clamp(39px,10.5vw,72px)}
+ .questions .title br{display:initial}
+ .questions .title em:before{content:none}
+ .questions .title{max-width:65%}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .world-art{height:100%;right:0;width:50%;left:auto}
+ [data-model="stack"],[data-model="folio"]{width:45vw}
+}
+@media(max-width:380px){.questions .title{font-size:11.5vw}}
+.still [data-model="gimbal"]{display:none}
+.still .calibration.hit i:before{display:none}
 </style>
 </head>
 <body>
@@ -610,7 +716,7 @@ html.still{scroll-behavior:auto}
     </div>
   </section>
   <section class="night world" id="uslugi" data-chapter data-tone="dark">
-    <div class="world-art" aria-hidden="true"><img src="c98bcfcaeeacfb.webp" loading="lazy" alt=""><i></i></div>
+    <div class="world-art" aria-hidden="true"><img src="c98bcfcaeeacfb.webp" loading="lazy" alt=""><i></i><div class="kinetic" data-model="stack"></div></div>
     <div class="world-text column">
       <div data-reveal><span class="chapter"><span>01</span> Услуги</span>
         <h2 class="display">Услуги<span>.</span></h2>
@@ -674,7 +780,7 @@ html.still{scroll-behavior:auto}
       <span class="chapter"><span>02</span> Работы</span>
       <div class="section-top" data-reveal><h2 class="display" id="work-title">Работы <em>студии.</em></h2><a href="https://s2k.studio/raboty" class="more">Все кейсы <svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></div>
     </div>
-    <div id="raboty" class="exhibit" data-tone="dark"><div class="wall" aria-hidden="true"><img src="87660677000fad.webp" loading="lazy" alt=""></div>
+    <div id="raboty" class="exhibit" data-tone="dark"><div class="wall" aria-hidden="true"><img src="87660677000fad.webp" loading="lazy" alt=""><div class="blades"></div></div>
       <article class="work" id="case-dobro-detyam" data-reveal>
     <a class="shot" href="https://s2k.studio/raboty/dobro-detyam" data-sheet="case-dobro-detyam" aria-label="О проекте Добро детям"><img src="fc19127b205ac0.webp" width="1440" height="848" loading="lazy" alt="Первый экран сайта Добро детям"><span class="over">О проекте <svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a>
     <div class="caption"><div><span class="category">Благотворительный проект</span><h3><a href="https://s2k.studio/raboty/dobro-detyam" data-sheet="case-dobro-detyam">Добро детям <svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></h3><p>Помощь детям в больницах Нижнего Новгорода</p></div>
@@ -711,6 +817,7 @@ html.still{scroll-behavior:auto}
             <path class="track" d="M-20 439C87 442 199 391 230 328S176 208 140 276 216 409 297 318Q382 222 455 93" pathLength="1"/>
           </svg>
           <img class="plane" width="990" height="660" loading="lazy" alt="" src="528d0460376f52.webp">
+          <div class="kinetic" data-model="plane"></div>
         </div>
       </div>
       <ol class="process-steps" role="list">
@@ -729,6 +836,7 @@ html.still{scroll-behavior:auto}
           <label for="quote-service">Что нужно разработать</label>
           <div class="pick"><select id="quote-service"><option value="/uslugi/razrabotka-lendingov" data-price="от 40 000 ₽">Лендинги</option><option value="/uslugi/razrabotka-saitov" data-price="от 80 000 ₽">Сайты для бизнеса</option><option value="/uslugi/internet-magaziny" data-price="от 330 000 ₽">Интернет-магазины</option><option value="/uslugi/veb-prilozheniya" data-price="от 150 000 ₽">Веб-приложения и SaaS</option><option value="/uslugi/vnedrenie-ii" data-price="от 75 000 ₽">ИИ для бизнеса</option><option value="/uslugi/ii-assistenty" data-price="от 75 000 ₽">ИИ-ассистенты и агенты</option><option value="/uslugi/telegram-boty" data-price="от 50 000 ₽">Telegram-боты</option><option value="/uslugi/max-boty" data-price="от 75 000 ₽">Боты для MAX</option><option value="/uslugi/telegram-mini-app" data-price="от 75 000 ₽">Telegram Mini App</option><option value="/uslugi/mobilnye-prilozheniya" data-price="от 750 000 ₽">Мобильные приложения</option><option value="/uslugi/dizain-saitov" data-price="от 50 000 ₽">Дизайн интерфейсов</option><option value="/uslugi/crm-na-zakaz" data-price="По запросу">CRM и админки</option><option value="/uslugi/avtomatizaciya-biznesa" data-price="По запросу">Автоматизация и интеграции</option><option value="/uslugi/podderzhka-saitov" data-price="По запросу">Поддержка и развитие</option><option value="/uslugi/seo-zavod" data-price="По запросу">SEO-завод</option><option value="/uslugi/kabinet-dilera" data-price="По запросу">Кабинет дилера</option><option value="/uslugi/ii-obrabotka-dokumentov" data-price="По запросу">Обработка документов</option></select><svg aria-hidden="true" class="icon chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
           <output id="quote-value" for="quote-service" aria-live="polite">от 40 000 ₽</output>
+          <div class="calibration" aria-hidden="true"><i></i></div>
           <div class="actions"><a class="btn" href="#contact" data-service="razrabotka-lendingov">Обсудить проект <svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
             <a class="more" id="quote-scope" data-sheet="razrabotka-lendingov" href="https://s2k.studio/uslugi/razrabotka-lendingov">Что входит в работу <svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
           </div>
@@ -737,7 +845,7 @@ html.still{scroll-behavior:auto}
     </div>
   </section>
   <section id="stati" class="journal" data-chapter data-tone="dark">
-    <div class="library"><div class="sheets" aria-hidden="true"><img src="cd4157c29eb00e.webp" alt="" loading="lazy"></div>
+    <div class="library"><div class="sheets" aria-hidden="true"><img src="cd4157c29eb00e.webp" alt="" loading="lazy"><div class="kinetic" data-model="folio"></div></div>
     <div class="column"><span class="chapter"><span>05</span> Статьи</span>
       <div class="section-top" data-reveal><h2 class="display">Из <em>практики.</em></h2><a class="more" href="https://s2k.studio/stati">Все статьи <svg class="arr" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></div>
     </div></div>
@@ -747,7 +855,8 @@ html.still{scroll-behavior:auto}
   </section>
   <section id="faq" class="questions paper" data-chapter data-tone="light">
     <div class="column"><span class="chapter"><span>06</span> Вопросы</span>
-      <div class="row"><h2 class="title" data-reveal>Частые<br><em>вопросы</em></h2><div><details class="question"><summary>Что можно заказать в студии «СТУК»?<span class="plus" aria-hidden="true"></span></summary><p>Сайт, лендинг, интернет-магазин, веб-сервис или мобильное приложение. Разрабатываем CRM и админки, Telegram- и MAX-ботов, внедряем ИИ и связываем рабочие системы.</p></details>
+      <div class="row"><div class="faq-head"><h2 class="title" data-reveal>Частые<br><em>вопросы</em></h2>
+        <div class="kinetic" aria-hidden="true" data-model="gimbal"></div></div><div><details class="question"><summary>Что можно заказать в студии «СТУК»?<span class="plus" aria-hidden="true"></span></summary><p>Сайт, лендинг, интернет-магазин, веб-сервис или мобильное приложение. Разрабатываем CRM и админки, Telegram- и MAX-ботов, внедряем ИИ и связываем рабочие системы.</p></details>
 <details class="question"><summary>Сколько стоит разработка?<span class="plus" aria-hidden="true"></span></summary><p>Лендинг — от 40 000 ₽, сайт — от 80 000 ₽, веб-приложение — от 150 000 ₽. ИИ-пилот — от 75 000 ₽, ИИ-ассистент или агент — от 75 000 ₽. Telegram-бот — от 50 000 ₽, Telegram Mini App — от 75 000 ₽, MAX-бот — от 75 000 ₽, мобильное приложение — от 750 000 ₽. Точную смету составляем после обсуждения задачи.</p></details>
 <details class="question"><summary>Какие сроки?<span class="plus" aria-hidden="true"></span></summary><p>Ориентир для сайта или лендинга — 2–4 недели, Telegram-бота — 3–6 недель, ИИ-пилота — 4–10 недель, веб-приложения — 6–12 недель. Срок зависит от объёма работ и готовности материалов. Даты фиксируем в договоре.</p></details>
 <details class="question"><summary>С чего начать внедрение ИИ в бизнес?<span class="plus" aria-hidden="true"></span></summary><p>Выберите повторяющуюся задачу: ответы клиентам, поиск по документам или разбор обращений. На пилоте проверим решение на ваших примерах и заранее согласуем критерии качества.</p></details>
@@ -757,6 +866,7 @@ html.still{scroll-behavior:auto}
     </div>
   </section>
   <section id="contact" class="contact night" data-chapter data-tone="dark">
+    <div class="radiance" aria-hidden="true"></div>
     <div class="column"><span class="chapter"><span>07</span> Контакты</span>
       <div class="contact-grid">
         <div class="talk" data-reveal><h2 class="display">Есть задача?<br><em>Давайте решим.</em></h2>
@@ -771,7 +881,7 @@ html.still{scroll-behavior:auto}
 </main>
 <footer class="night" id="kontakty-studii"><div class="horizon" aria-hidden="true"></div>
   <div class="column">
-    <div class="signature"><a href="#main" class="logo" aria-label="Студия СТУК, к началу"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M13 1h6v9l6-6 4 4-6 6h8v6h-9l6 6-4 4-6-6v7h-6v-9l-6 6-4-4 6-6H1v-6h9L4 7l4-4 5 5V1Z"/></svg>стук.</a><a href="#main" class="back">К началу <svg aria-hidden="true" class="icon down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a></div>
+    <div class="signature"><a href="#main" class="logo" aria-label="Студия СТУК, к началу"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M13 1h6v9l6-6 4 4-6 6h8v6h-9l6 6-4 4-6-6v7h-6v-9l-6 6-4-4 6-6H1v-6h9L4 7l4-4 5 5V1Z"/></svg>стук.</a><div class="kinetic" data-model="mark" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M13 1h6v9l6-6 4 4-6 6h8v6h-9l6 6-4 4-6-6v7h-6v-9l-6 6-4-4 6-6H1v-6h9L4 7l4-4 5 5V1Z"/></svg></div><a href="#main" class="back">К началу <svg aria-hidden="true" class="icon down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a></div>
     <div class="legal">
       <div><a href="https://s2k.studio/">ООО «АЙТИ СТУДИЯ «СТУК»</a><p>ИНН 5263158445</p></div>
       <div><a href="https://s2k.studio/requisites">Реквизиты</a><a href="https://s2k.studio/ru/products">Продукты студии</a></div>
@@ -957,7 +1067,7 @@ html.still{scroll-behavior:auto}
     scope.href='https://s2k.studio'+option.value;
     scope.dataset.sheet=slug;
     $('.estimate [data-service]').dataset.service=slug;
-    if(!still) out.animate?.([{opacity:.32,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});
+    if(!still)animateQuote();
   }
   quote.addEventListener('change',changeQuote);
 
@@ -1120,7 +1230,7 @@ html.still{scroll-behavior:auto}
 
   // A set of rounded cross-sections lofted along the local Z axis. Coordinates
 // follow the studio's SVG: all 24 corners, including its off-axis notches.
-function signalGeometry() {
+function signalGeometry(interior=false) {
   const vertices=[], triangles=[];
   const shape=[[13,1],[19,1],[19,10],[25,4],[29,8],[23,14],[31,14],[31,20],
     [22,20],[28,26],[24,30],[18,24],[18,31],[12,31],[12,22],[6,28],
@@ -1176,14 +1286,84 @@ function signalGeometry() {
     }
     cap(1);
   }
-  // Cap, dielectric, emitter, dielectric, base. The air gaps become
-  // visible during the scroll-driven exploded view.
-  wafer(shape,.191,.118,.032,.067,0,1,1,12);
-  wafer(shape,.085,.079,.013,.055,1,.978,.51);
-  wafer(shape,0,.068,.012,.051,2,.953,0);
-  wafer(shape,-.085,.079,.013,.055,1,.978,-.51);
-  wafer(shape,-.191,.118,.032,.067,0,1,-1,12);
-  return {shape,vertices:new Float32Array(vertices),triangles:new Uint32Array(triangles)};
+  const ranges={};
+  function part(name,build){
+    const start=triangles.length;
+    build();
+    ranges[name]=[start*4,triangles.length-start];
+  }
+  function emblem(){
+    wafer(shape,.191,.118,.032,.067,0,1,1,12);
+    wafer(shape,.085,.079,.013,.055,1,.978,.51);
+    wafer(shape,0,.068,.012,.051,2,.953,0);
+    wafer(shape,-.085,.079,.013,.055,1,.978,-.51);
+    wafer(shape,-.191,.118,.032,.067,0,1,-1,12);
+  }
+  const plate=(s,t=s)=>[[-s,-t],[s,-t],[s,t],[-s,t]];
+  // The inner scenes share one context. No extra geometry is created for the cover.
+  if(!interior){
+    /* cover mesh */
+    part('cover',emblem);
+  }else{
+    part('mark',emblem);
+    part('stack',()=>{
+      const path=plate(.76);
+      wafer(path,.56,.125,.032,.122,0,1,1,12);
+      wafer(path,.49,.026,.008,.096,2,.955,.9);
+      wafer(path,.23,.094,.022,.11,1,1,.5);
+      wafer(path,.178,.022,.008,.096,2,.92,.37);
+      wafer(path,-.02,.047,.014,.12,2,.95,.1);
+      wafer(path,-.25,.118,.018,.125,1,1,-.4);
+      wafer(path,-.335,.06,.01,.11,2,.967,-.5);
+      wafer(path,-.59,.152,.032,.12,0,1,-1,12);
+    });
+    part('folio',()=>{
+      const path=plate(.68,.78);
+      for(let i=-9;i<=9;i++)wafer(path,i*.059,.035,.009,.046,
+        i%8===1||i===-9?0:(i%3===0?2:1),1,i/9,6);
+    });
+    part('plane',()=>{
+      const facet=(p,q,r,mat,n)=>{
+        const add=v=>point(...v,...n,mat,0,1,.08);
+        const i=add(p),j=add(q),k=add(r);
+        triangles.push(i,j,k,k,j,i);
+      };
+      const tip=[.90,.44,0],a=[-.96,.045,.04],b=[-.45,-.18,.035],c=[-.415,-.59,-.2],
+        d=[-.25,-.255,.13],e=[.19,-.54,.08],f=[-.10,-.35,.055];
+      facet(tip,a,b,0,[-.26,.46,.8]);
+      facet(tip,b,c,1,[-.45,.24,.78]);
+      facet(c,f,d,0,[.5,-.14,.95]);
+      facet(tip,d,e,0,[-.07,.11,.98]);
+      facet(tip,d,c,0,[-.22,.19,.86]);
+      facet(d,e,f,0,[-.07,.11,.98]);
+    });
+    part('key',()=>{
+      const path=plate(.73);
+      wafer(path,.22,.34,.12,.21,0,1,0,5);
+      wafer(path,.0,.12,.035,.17,2,.94,0,5);
+      wafer(path,-.22,.34,.09,.21,1,1,0,5);
+    });
+    part('blade',()=>wafer(plate(.81,.34),0,.29,.075,.13,0,1,0,5));
+    part('crystal',()=>wafer(plate(.57),0,1.14,.086,.123,1,1,0,5));
+    part('gimbal',()=>{
+      const count=120,steps=14;
+      for(let k=0;k<3;k++){
+        const first=vertices.length/stride;
+        for(let i=0;i<count;i++){
+          const a=2*PI*i/count;
+          for(let j=0;j<steps;j++){
+            const t=2*PI*j/steps;
+            const r=.87-.177*k+.055*cos(t);
+            const mat=(k===1?1:0);
+            point(r*cos(a),r*sin(a),.055*sin(t),cos(t)*cos(a),cos(t)*sin(a),sin(t),mat,k-1,sin(t),.85);
+            const curr=first+i*steps,next=first+(i+1)%count*steps,b=(j+1)%steps;
+            triangles.push(curr+j,next+j,curr+b,curr+b,next+j,next+b);
+          }
+        }
+      }
+    });
+  }
+  return {shape,ranges,interior,vertices:new Float32Array(vertices),triangles:new Uint32Array(triangles)};
 }
 
 // Red records the recessed border, green the photolithography and blue the
@@ -1255,6 +1435,7 @@ function createSignal(canvas,geometry=signalGeometry()){
   layout(location=2) in vec4 layer;
   uniform vec4 pose;
   uniform vec4 view;
+  uniform vec4 motion;
   out vec3 point;
   out vec3 norm;
   out vec3 local;
@@ -1263,6 +1444,26 @@ function createSignal(canvas,geometry=signalGeometry()){
   void main(){
     vec3 p=position,n=normal;
     local=p;
+    float leaf=layer.y;
+    if(motion.x==1.){
+      float arc=motion.y*(1.-abs(leaf)*.32)*sin(leaf*3.93);
+      p.xy=rotate(arc)*p.xy;
+      n.xy=rotate(arc)*n.xy;
+      p.x+=motion.y*.47*leaf;
+    }else if(motion.x==2.){
+      vec2 spine=vec2(-.35,.42);
+      float curve=leaf*motion.y;
+      p.xy=rotate(curve)*(p.xy-spine)+spine+vec2(.25,.06);
+      n.xy=rotate(curve)*n.xy;
+    }else if(motion.x==4.){
+      mat2 twist=rotate(motion.y*(leaf+1.2)+leaf*1.4);
+      mat2 tilt=rotate(motion.y*.46+leaf*1.1);
+      p.yz=twist*p.yz;
+      n.yz=twist*n.yz;
+      p.xz=tilt*p.xz;
+      n.xz=tilt*n.xz;
+    }
+    /* cover position */
     p.z+=layer.y*pose.w;
     mat2 rz=rotate(pose.z+layer.y*pose.w*.26);
     mat2 rx=rotate(pose.x);
@@ -1276,6 +1477,7 @@ function createSignal(canvas,geometry=signalGeometry()){
     point=p;
     norm=n;
     detail=layer;
+    p*=motion.w;
     float focal=view.x;
     float w=focal-p.z;
     gl_Position=vec4(p.xy*view.y*focal+view.zw*w,-p.z*.8,w);
@@ -1288,6 +1490,7 @@ function createSignal(canvas,geometry=signalGeometry()){
   in vec4 detail;
   uniform vec4 light;
   uniform vec4 view;
+  uniform vec4 motion;
   out vec4 frag;
   const vec3 ice=vec3(.68,.855,1.);
   const vec3 blue=vec3(.055,.28,1.);
@@ -1334,6 +1537,16 @@ function createSignal(canvas,geometry=signalGeometry()){
     vec2 uv=vec2(.5+.5*local.x,.5-.5*local.y);
     vec3 detailMap=texture(mark,uv).rgb;
     vec3 recessed=texture(mark,uv+vec2(n.x,-n.y)*.018).rgb;
+    if(motion.x==1.){
+      vec2 pin=abs(local.xy);
+      float panel=max(pin.x,pin.y);
+      float strip=step(.56,panel)*step(panel,.69)*step(min(pin.x,pin.y),.52);
+      float teeth=step(.41,fract(36.*min(pin.x,pin.y)));
+      detailMap=texture(mark,uv*1.55-.275).rgb*step(panel,.622);
+      detailMap.r=.9*stripe(panel,.541,.003,.003);
+      detailMap.b+=.85*strip*teeth;
+      recessed=vec3(0.);
+    }
     if(material<.5){
       float face=1.-max(side,edge);
       vec3 silver=vec3(.95,.975,1.);
@@ -1367,6 +1580,11 @@ function createSignal(canvas,geometry=signalGeometry()){
         slot+=stripe(chip,.183,.0018,.0028)*ice*.5;
         finish=mix(finish,slot,inset);
         finish+=.33*blue*recessed.r;
+        if(motion.x>=2.){
+          finish=spec*.7+mix(vec3(.016,.038,.125),vec3(1.06,1.13,1.26),smoothstep(-.58,.68,soft))*.56;
+          finish+=(brushed-.5)*.038;
+          if(motion.x==2.)finish+=.48*ice*stripe(abs(local.y),.69,.003,.007);
+        }
         color=mix(color,finish,face);
       }
       color+=(noise-.5)*(.047+.052*face);
@@ -1384,6 +1602,7 @@ function createSignal(canvas,geometry=signalGeometry()){
       color+=ice*edge*.38;
       color*=mix(.56,1.,occ);
     }
+    /* surface */
     color=film(color);
     // The scan exposes the actual bevels of the mesh as linework.
     float scan=smoothstep(-.17,.17,light.y*3.4-1.7-point.y*.77-point.x*.34);
@@ -1411,7 +1630,7 @@ function createSignal(canvas,geometry=signalGeometry()){
   if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
   const location=name=>gl.getUniformLocation(program,name);
-  const pose=location('pose'),view=location('view'),light=location('light');
+  const pose=location('pose'),view=location('view'),light=location('light'),motion=location('motion');
   function buffer(type,data){
     gl.bindBuffer(type,gl.createBuffer());
     gl.bufferData(type,data,gl.STATIC_DRAW);
@@ -1430,16 +1649,21 @@ function createSignal(canvas,geometry=signalGeometry()){
   gl.enable(gl.CULL_FACE);
   gl.enable(gl.DEPTH_TEST);
   gl.clearColor(0,0,0,0);
-  return function draw({size=880,ax=.42,ay=.53,az=-.18,spread=0,focal=5.8,scale=.86,dx=0,dy=0,time=0,etch=0,shift=0}={}){
+  const kinds={stack:1,folio:2,plane:3,gimbal:4,key:5,blade:5,crystal:5};
+  return function draw({size=880,ax=.42,ay=.53,az=-.18,spread=0,focal=5.8,scale=.86,dx=0,dy=0,time=0,etch=0,shift=0,
+    mesh='cover',bend=0,keep=false,physical=1,phase=0}={}){
+    if(gl.isContextLost())return;
     if(canvas.width!==size||canvas.height!==size){
       canvas.width=size;canvas.height=size;
       gl.viewport(0,0,size,size);
     }
-    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    if(!keep)gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     gl.uniform4f(pose,ax,ay,az,spread);
     gl.uniform4f(view,focal,scale,dx,dy);
     gl.uniform4f(light,time,etch,shift,0);
-    gl.drawElements(gl.TRIANGLES,geometry.triangles.length,gl.UNSIGNED_INT,0);
+    gl.uniform4f(motion,kinds[mesh]||0,bend,phase,physical);
+    const [offset,count]=geometry.ranges[mesh];
+    gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_INT,offset);
   };
 }
 
@@ -1463,6 +1687,303 @@ function createSignal(canvas,geometry=signalGeometry()){
   const pos=el=>el.getBoundingClientRect().top+scrollY;
   const prefersTouch=matchMedia('(pointer:coarse)');
   const stacked=matchMedia('(max-aspect-ratio:4/5), (orientation:portrait) and (max-width:760px)');
+    // One moving rig for the entire page below the opening. The poster and the
+  // semantic content remain in place if a GPU is absent or loses its context.
+  const stations=$$('[data-model]').map(node=>({node,kind:node.dataset.model}));
+  const rig=document.createElement('canvas'), halo=document.createElement('canvas');
+  rig.className='object';halo.className='stream';
+  const dust=halo.getContext('2d');
+  const pieces=$$('.work').map((item,i)=>({item,shot:$('.shot',item),i}));
+  const meter=$('.calibration'), hand=$('i',meter);
+  const bladeTray=$('.blades'), slats=[];
+  const radio=$('.radiance'), steps=$$('.process-steps li');
+  const chipRows=$$('.offers article');
+  const ticker=$('#quote-value');
+  const sweepNodes=$$('.group, .question, .journal-row, .offers article, .process-steps li, .legal > div, .studio-contact-links li');
+  const pulseTimings=new WeakMap();
+  const sceneTints=/* palette */['#a1cfff','#c8ebff','#7cb6ff','#f2ffff'];
+  let rigDraw,rigTried=false,activeStage=null,ringAt=0,ringDirection=1;
+  let meterStart=0,meterEnd=1,calibrated=false;
+  let scrollAnchor=0;
+  const isFlux=false;
+  const fogTone=isFlux?'#ff6029':'#609dff';
+  const tau=Math.PI*2;
+  for(let i=0;i<16;i++){
+    const blade=document.createElement('i');
+    bladeTray.append(blade);slats.push(blade);
+  }
+  chipRows.forEach((card,i)=>card.style.setProperty('--delay',(i%3)*55+'ms'));
+  function restRig(){
+    if(!activeStage)return;
+    activeStage.node.parentNode.classList.remove('rendered');
+    rig.remove();halo.remove();
+    activeStage=null;
+  }
+  rig.addEventListener('webglcontextlost',event=>{
+    event.preventDefault();
+    restRig();
+    rigDraw=null;
+  });
+  rig.addEventListener('webglcontextrestored',()=>{
+    rigTried=false;
+    resize();
+  });
+  function lightRig(){
+    if(rigTried)return;
+    rigTried=true;
+    try{rigDraw=createSignal(rig,signalGeometry(true))}
+    catch(error){console.warn('Interior scene unavailable. Showing still frames.',error.message)}
+  }
+  function chapterLayout(){
+    for(const slot of stations){
+      const el=slot.node;
+      slot.y=pos(el);slot.w=el.offsetWidth;slot.h=el.offsetHeight;
+      slot.size=Math.min(1180,round(slot.w*Math.min(2,Math.max(1.45,devicePixelRatio||1))));
+    }
+    for(const el of pieces){
+      el.y=pos(el.item)+el.shot.offsetTop;
+      el.h=el.shot.offsetHeight;
+    }
+    meterStart=pos($('.quote'));meterEnd=meterStart+$('.quote').offsetHeight;
+    scrollAnchor=pos($('.contact'));
+  }
+  // Light follows a curved path behind the metal. Additive highlights are
+  // drawn in device space, independently of the size of the 3D framebuffer.
+  function streams(kind,t,p,entrance,departure,size){
+    if(!dust||kind==='gimbal')return;
+    const px=Math.min(960,Math.max(352,size));
+    if(halo.width!==px||halo.height!==px)halo.width=halo.height=px;
+    const c=dust,s=px/2;
+    c.setTransform(s,0,0,s,s,s);c.clearRect(-1,-1,2,2);
+    c.globalCompositeOperation='lighter';
+    const planeMode=kind==='plane',close=kind==='mark';
+    const moving=1-entrance+departure;
+    const angle=(close?-1.15:planeMode?-.48:-.53)+p*(planeMode?-.17:1.04)+mx*.07;
+    const n=close?134:planeMode?45:82;
+    c.save();c.rotate(angle);
+    const stretch=close?.33:planeMode?.41:.52;
+    c.lineWidth=.85/s;
+    if(!planeMode){
+      for(let j=0;j<3;j++){
+        c.globalAlpha=j===0?.37:.16;
+        const rad=.59+j*.087;
+        c.strokeStyle=sceneTints[j];
+        c.beginPath();
+        const a=t*(j%2?-.12:.14)+j+p*.92;
+        c.ellipse(0,0,rad,stretch*rad,j*.49,a,a+(j===2?2.16:4.7));
+        c.stroke();
+      }
+    }
+    for(let i=0;i<n;i++){
+      const d=(i*41%73)/73;
+      const r=.31+.55*((i*23%79)/79);
+      const a=3.993*i+t*(.12+.27*d)+p*(2.3+d*3.1);
+      const light=i%19===0;
+      const tail=.003+d*d*.035+moving*d*.18;
+      const offset=Math.sin(i*12.7)*.062;
+      const x=planeMode?((t*.11+i*.7931+p*1.52)%1)*1.73-.88:r*Math.cos(a);
+      const y=planeMode?Math.sin(i*14)*.29+offset:r*Math.sin(a)*stretch+offset;
+      const endX=planeMode?x-tail:r*Math.cos(a-tail);
+      const endY=planeMode?y:r*Math.sin(a-tail)*stretch+offset;
+      c.globalAlpha=(.24+.32*d+.16*Math.cos(t*2+i*4))*(planeMode?.65:1);
+      c.strokeStyle=sceneTints[i%4];
+      c.beginPath();c.moveTo(endX,endY);c.lineTo(x,y);c.stroke();
+      const f=light?.0055:.0011+.0021*d;
+      c.fillStyle=sceneTints[3];
+      c.fillRect(x-f,y-f,2*f,2*f);
+      if(light){
+        c.globalAlpha=.38;
+        const glow=c.createRadialGradient(x,y,0,x,y,.048);
+        glow.addColorStop(0,sceneTints[3]);glow.addColorStop(.22,sceneTints[1]);glow.addColorStop(1,fogTone+'00');
+        c.fillStyle=glow;c.fillRect(x-.048,y-.048,.096,.096);
+        c.fillStyle=sceneTints[3];c.fillRect(x-.036,y-.00095,.072,.0019);
+      }
+    }
+    c.restore();
+  }
+  function animateStage(stage,time,p,now){
+    const kind=stage.kind,small=width<761||width/height<.8;
+    const gate=ramp(.015,kind==='mark'?.32:small?.29:.436,p);
+    const launch=1-gate;
+    const leave=kind==='mark'?0:ramp(.585,.994,p);
+    const swing=Math.sin(.77*time),breathe=Math.sin(time*.58);
+    const size=Math.max(280,round(stage.size*Math.max(.63,renderScale)));
+    const shift=.055*Math.sin(.69*time)+mx*.055;
+    const cfg={size,time,shift};
+    let movement='',scale,parts;
+    switch(kind){
+      case 'stack':{
+        const open=ramp(small?.09:.20,small?.54:.62,p);
+        const fan=.5-.5*Math.cos(p*Math.PI*2);
+        scale=.536-.18*launch-.075*leave;
+        parts={mesh:kind,scale,ax:-.87+launch*1.18-leave*.87+my*.14+swing*.072,ay:-.185+mx*.24+launch*.79+breathe*.085+leave*.6,
+          az:-.20+open*1.26+leave*1.72+mx*.16+swing*.048,
+          spread:-.335+(isFlux?.495:.425)*fan+leave*.39+.045*breathe,
+          bend:.94*launch+.71*leave-.07*swing,
+          dy:my*-.037+.018*breathe};
+        movement='translate3d('+(launch*21-leave*6+mx*1.46)+'%,'+((launch-leave)*15)+'%,0)';
+        break;
+      }
+      case 'plane':{
+        const depart=leave**1.6;
+        const arc=Math.sin(launch*Math.PI*1.44);
+        parts={mesh:kind,scale:.66-.39*launch-.48*depart,
+          ax:-.1+my*.21+swing*.14+launch*.65+.64*leave,
+          ay:.055+.19*mx+breathe*.105+arc*.68+depart*.9,
+          az:.08+swing*.055+launch*1.37-.57*arc+.4*leave,dx:0,dy:.025*breathe};
+        movement='translate3d('+(-launch*26+depart*62+mx*2)+'%,'+(launch*21+arc*7-depart*61+my*1.6)+'%,0)';
+        break;
+      }
+      case 'folio':{
+        const spread=ramp(.12,.58,p);
+        parts={mesh:kind,ax:-.62+my*.13+breathe*.09-.32*launch+.32*leave,ay:.61+mx*.15+swing*.066-.65*launch,
+          az:-.84+.7*spread+.07*breathe+leave*1.37,
+          scale:.46-launch*.094-leave*.082,bend:.085+spread*1.327+.081*swing+leave*1.51,
+          spread:.12*leave+.018*breathe,dx:-.147*spread,dy:-.102*spread+.015*swing};
+        movement='translate3d('+(launch*14+leave*16+mx*1.5)+'%,'+(launch*14-leave*7+my*1.75)+'%,0)';
+        break;
+      }
+      case 'gimbal':{
+        const ringPhase=1-ramp(0,1180,now-ringAt);
+        parts={mesh:kind,ax:.17+.32*my,ay:.61+mx*.34,az:p*2.7+time*.13,bend:time*.39+p*3.6+ringDirection*ringPhase*1.28,scale:.88-.22*launch};
+        break;
+      }
+      case 'mark':{
+        parts={mesh:kind,ax:.29+my*.19+breathe*.09+launch*.85,ay:-.48+mx*.18+.1*swing+launch*1.16,
+          az:.39-launch*2.94+mx*.05+breathe*.092,spread:.59*launch+.04*(1+swing),scale:.595-.29*launch,dy:swing*.02};
+        movement='translate3d('+(mx*1.6)+'%,'+(launch*9+my*1.8)+'%,0)';
+        break;
+      }
+    }
+    rig.style.transform=movement;
+    rigDraw({...cfg,...parts});
+    if(kind==='gimbal'){
+      rigDraw({...cfg,keep:true,mesh:'mark',ax:time*.31,ay:-p*3+time*.65,az:swing,scale:.85,physical:.365});
+      return;
+    }
+    streams(kind,time,p,gate,leave,size);
+    const total=kind==='plane'?2:kind==='mark'?13:9;
+    for(let i=0;i<total;i++){
+      const j=(i*17%11)/11;
+      const drift=.08+.054*j;
+      const spin=time*(i%2?1.06:-.71)+i*2.35+p*5.7;
+      let dx,dy,mesh,physical,turn;
+      if(kind==='plane'){
+        mesh='plane';
+        dx=i?-.56:.55;dy=i?.38:-.39;
+        dx+=.04*Math.sin(spin*.47)-launch*.58+leave*.84;
+        dy+=.04*Math.cos(spin*.5)-launch*.15+leave*.48;
+        physical=(i?.082:.118)*gate;
+        turn=.1+.056*Math.sin(time)+launch*.47;
+      }else{
+        const a=tau*i/total+time*drift+.48+p*(1.85+1.25*j);
+        const r=.575+.145*j+.28*launch+.31*leave;
+        dx=Math.cos(a)*r+.034*mx;
+        dy=Math.sin(a)*r*.87-.04*my;
+        mesh=['key','blade','crystal','blade','key','crystal'][i%6];
+        physical=(.033+.086*j*j)*(1+.17*Math.sin(spin*.75));
+        turn=spin*.89;
+      }
+      if(Math.max(Math.abs(dx),Math.abs(dy))>.87||physical<.012)continue;
+      rigDraw({...cfg,keep:true,mesh,ax:mesh==='plane'?.23*Math.sin(spin):spin,ay:mesh==='plane'?.06:spin*1.35,
+        az:turn,scale:1,physical,dx,dy});
+    }
+  }
+  function interior(y,time,now){
+    if(still){restRig();return false}
+    const near=stations.filter(o=>o.w>1 && y+height>o.y && y<o.y+o.h);
+    if(!near.length){
+      restRig();
+      return false;
+    }
+    lightRig();
+    if(!rigDraw)return false;
+    const distance=o=>Math.abs(o.y+o.h*.5-y-height*.5);
+    const stage=near.sort((a,b)=>distance(a)-distance(b))[0];
+    if(stage!==activeStage){
+      restRig();activeStage=stage;
+      stage.node.append(halo,rig);
+      stage.node.parentNode.classList.add('rendered');
+    }
+    const p=clamp((y+height-stage.y)/(height+stage.h));
+    animateStage(stage,time,p,now);
+    return true;
+  }
+  function detailsSweep(y){
+    for(const {shot,y:top,h,i} of pieces){
+      if(still){shot.style.transform='';shot.style.removeProperty('--gloss');continue}
+      if(y+height<top-110||y>top+h+90)continue;
+      const p=clamp((y+height-top)/(h+height));
+      const fly=1-ramp(0,.39,p),fold=ramp(.65,1,p);
+      const side=i%2?-1:1;
+      const angle=(i?18:32)*fly-13*fold;
+      const rot=(fly*7-fold*5)*side;
+      const x=i?side*(fly*8+fold*3):0;
+      shot.style.transform='perspective(1520px) translate3d('+x+'%,'+(fly*9-fold*6)+'%,0) rotateX('+angle+'deg) rotateY('+(side*fly*(i?16:6))+'deg) rotateZ('+rot+'deg) scale('+(1-fly*.137-fold*.07)+')';
+      shot.style.setProperty('--gloss',(p*562-118)+'%');
+    }
+    const reveal=ramp(workY-height,workY+.13*workH,y);
+    const exit=ramp(workY+.25*workH,workY+workH,y);
+    if(y+height>workY-80&&y<workY+workH+80){
+      for(const [i,blade] of slats.entries()){
+        const k=ramp(i*.022,.667+i*.022,reveal);
+        const end=ramp((15-i)*.022,.667+(15-i)*.022,exit);
+        blade.style.transform='translate3d(0,'+((k-1+end)*105)+'%,0) scaleY('+(1+Math.sin(k*3.14)*.2)+')';
+      }
+    }
+    if(y+height>meterStart&&y<meterEnd){
+      const pressure=ramp(meterStart-height,meterStart-height*.31,y);
+      meter.style.setProperty('--sweep',still?1:pressure);
+      if(pressure>.94&&!calibrated&&!still){calibrated=true;animateQuote()}
+    }
+    if(y+height>=scrollAnchor-70){
+      radio.style.transform=still?'none':'translate3d(0,'+((scrollAnchor-y)/height)*18+'%,0) rotate('+((scrollAnchor-y)/height)*19+'deg)';
+    }
+  }
+  function animateQuote(){
+    if(still)return;
+    const text=ticker.textContent,fragment=document.createDocumentFragment();
+    let n=0;
+    for(const char of text){
+      if(!/\d/.test(char)){fragment.append(char);continue}
+      const digit=document.createElement('span');
+      digit.textContent=char;digit.style.setProperty('--num',n++);
+      fragment.append(digit);
+    }
+    ticker.replaceChildren(fragment);
+    hand.style.setProperty('--position',(8+quote.selectedIndex/Math.max(1,quote.length-1)*86)+'%');
+    meter.classList.remove('hit');
+    void meter.offsetWidth;
+    meter.classList.add('hit');
+  }
+  document.addEventListener('toggle',event=>{
+    const item=event.target;
+    if(still||!item.matches?.('details'))return;
+    if(item.classList.contains('question')){
+      ringAt=performance.now();
+      ringDirection=item.open?-1:1;
+    }else if(item.open){
+      $$('.offers article',item).forEach((el,i)=>{
+        pulseTimings.get(el)?.cancel();
+        const motion=el.animate?.([{opacity:0,transform:'translateY(17px)'},{opacity:1,transform:'translateY(0px)'}],
+          {duration:485,delay:35*(i%3),fill:'backwards',easing:'cubic-bezier(.15,.64,.26,1)'});
+        if(motion)pulseTimings.set(el,motion);
+      });
+    }
+  },true);
+  for(const [i,node] of steps.entries())node.style.setProperty('--i',i);
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      for(const row of entries){
+        if(!row.isIntersecting)continue;
+        row.target.classList.add('present');
+        observer.unobserve(row.target);
+      }
+    },{rootMargin:'0px 0px -2% 0px'});
+    for(const node of sweepNodes)observer.observe(node);
+  }
+
+
   function measure(){
     needsMeasure=false;
     width=html.clientWidth;
@@ -1506,6 +2027,7 @@ function createSignal(canvas,geometry=signalGeometry()){
     workY=pos(exhibit);workH=exhibit.offsetHeight;
     bookY=pos(library);bookH=library.offsetHeight;
     planeY=pos(flight);planeH=flight.offsetHeight;
+    chapterLayout();
     if(ctx){
       const resolution=Math.min(devicePixelRatio||1,1.65);
       sky.width=round(width*resolution);sky.height=round(height*resolution);
@@ -1605,6 +2127,23 @@ function createSignal(canvas,geometry=signalGeometry()){
   }
   // Keep the first paint independent from GPU creation and shader compilation.
   let draw=null,attempted=false,readyToCompile=false,frames=0;
+  // Keep the small first frame visible until a full-resolution still has decoded.
+  // Neither the normal motion path nor a hidden cover needs this extra request.
+  let loadingStill=false;
+  function detailPoster(){
+    if(loadingStill)return;
+    loadingStill=true;
+    const fetchStill=()=>{
+      const source=$('#still-cover')?.content.querySelector('img')?.getAttribute('src');
+      if(!source)return;
+      const image=new Image();
+      image.onload=()=>{poster.src=source};
+      image.onerror=()=>console.warn('Using the compact cover image.');
+      image.src=source;
+    };
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fetchStill,{once:true});
+    else fetchStill();
+  }
   requestAnimationFrame(()=>requestAnimationFrame(()=>{readyToCompile=true;schedule()}));
   // On software rasterizers, trade a little model detail for responsive scrolling.
   // Only consecutive slow frames count. Tab changes and layout pauses are excluded.
@@ -1621,6 +2160,7 @@ function createSignal(canvas,geometry=signalGeometry()){
     event.preventDefault();
     frames=0;draw=null;
     signal.classList.remove('live');
+    detailPoster();
   });
   model.addEventListener('webglcontextrestored',()=>{
     attempted=false;renderScale=1;slowFrames=0;resize();
@@ -1654,6 +2194,7 @@ function createSignal(canvas,geometry=signalGeometry()){
     opacity(spark,ramp(.55,.74,p)*(1-ramp(.74,.95,p)));
     if(still||p>=.81){
       if(still){
+        detailPoster();
         signal.classList.remove('live');
         poster.style.transform=poster.style.filter='';
         for(const dot of pulses)opacity(dot,0);
@@ -1674,6 +2215,7 @@ function createSignal(canvas,geometry=signalGeometry()){
       draw({size,ax,ay,az,spread,time,etch,shift:.029*Math.sin(.9*time),scale:.864-.246*part-.035*turn});
       if(++frames>=2&&!signal.classList.contains('live'))signal.classList.add('live');
     }else{
+      detailPoster();
       poster.style.transform='perspective(950px) rotateY('+mx*13+'deg) rotateX('+(-my*12)+'deg) rotate('+(part*60+turn*87+drift*3-enter*24)+'deg)';
       poster.style.filter=etch?'saturate('+(1-etch)+') brightness('+(1-.38*etch)+')':'none';
     }
@@ -1773,14 +2315,17 @@ function createSignal(canvas,geometry=signalGeometry()){
       const turn=-16+gliding*19;
       plane.style.transform='translate3d('+((gliding-.55)*63)+'%,'+((.56-gliding)*76)+'%,0) rotate('+turn+'deg)';
       track.style.strokeDashoffset=still?0:1-ramp(0,.71,gliding);
+      detailsSweep(y);
     }
-    if(!onCover)return;
     const sensitivity=1-Math.exp(-elapsed*.006);
     mx=still?0:mx+(tx-mx)*sensitivity;
     my=still?0:my+(ty-my)*sensitivity;
-    renderSignal(time,p,opening,ramp(.74,.98,p));
-    constellations(time,p,opening);
-    if(!still&&!$('dialog[open]'))schedule();
+    if(onCover){
+      renderSignal(time,p,opening,ramp(.74,.98,p));
+      constellations(time,p,opening);
+    }
+    const activeScene=interior(y,time,now);
+    if((activeScene||onCover)&&!still&&!$('dialog[open]'))schedule();
   }
   function schedule(){
     if(!requestID)requestID=requestAnimationFrame(paint);
@@ -1808,7 +2353,7 @@ function createSignal(canvas,geometry=signalGeometry()){
   $('.menu-motion').addEventListener('click',()=>{ $('#catalog').close();setMotion(!still,true) });
   reduce.addEventListener('change',e=>setMotion(e.matches,true));
   window.addEventListener('pointermove',e=>{
-    if(prefersTouch.matches||still||e.pointerType!=='mouse'||scrollY>studioY)return;
+    if(prefersTouch.matches||still||e.pointerType!=='mouse')return;
     tx=(e.clientX/width-.5)*2;
     ty=(e.clientY/height-.5)*2;
   },{passive:true});
@@ -1832,6 +2377,7 @@ function createSignal(canvas,geometry=signalGeometry()){
       }
     },{rootMargin:'0px 0px -3% 0px'});
     for(const node of $$('[data-reveal]')){
+      if(node.classList.contains('work'))continue;
       if(node.getBoundingClientRect().top>innerHeight)node.classList.add('below');
       observer.observe(node);
     }
@@ -1854,6 +2400,7 @@ function createSignal(canvas,geometry=signalGeometry()){
   document.fonts.ready.then(resize);
 })();
 </script>
+<template id="still-cover"><img class="detail-poster" src="61e4933464dde2.webp" alt=""></template>
 <!--
 Copyright 2021 The Onest Project Authors (https://github.com/googlefonts/onest)
 
